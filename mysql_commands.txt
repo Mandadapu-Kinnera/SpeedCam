@@ -1,0 +1,44 @@
+1) Show only all recorded speeds
+USE vehicle_speed_app;
+
+SELECT speed_estimate_kmph
+FROM captures;
+
+2) Show recent speeds (latest 10 captures)
+SELECT speed_estimate_kmph
+FROM captures
+ORDER BY created_at DESC
+LIMIT 10;
+
+3) Show user details
+SELECT * FROM users;
+
+
+4) Show speeds with timestamps (for context)
+SELECT speed_estimate_kmph, created_at
+FROM captures
+ORDER BY created_at DESC;
+
+
+5) Show average, maximum, and minimum speed
+SELECT 
+  ROUND(AVG(speed_estimate_kmph), 2) AS average_speed,
+  MAX(speed_estimate_kmph) AS max_speed,
+  MIN(speed_estimate_kmph) AS min_speed
+FROM captures;
+
+6) Show speeds by each user (if multiple users)
+SELECT u.username, c.speed_estimate_kmph, c.created_at
+FROM captures c
+JOIN users u ON c.user_id = u.id
+ORDER BY c.created_at DESC;
+
+7) Show only records where speed was detected
+SELECT speed_estimate_kmph
+FROM captures
+WHERE speed_estimate_kmph IS NOT NULL
+ORDER BY created_at DESC;
+
+8) Clear all speeds (only if you want to reset table)
+DELETE FROM captures;
+

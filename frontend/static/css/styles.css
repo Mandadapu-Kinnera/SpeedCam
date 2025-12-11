@@ -1,0 +1,39 @@
+/* frontend/static/css/styles.css */
+:root{
+  --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+body{margin:0;background:linear-gradient(120deg,#071025 0%, #071833 100%);color:#e6eef6}
+.centered{display:flex;align-items:center;justify-content:center;height:100vh}
+.card{background:var(--glass);padding:28px;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.6);width:360px}
+.auth-card h1{margin:0 0 12px 0;font-size:22px}
+.input-group input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf2fb}
+.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;background:transparent;color:#eaf2fb;outline:0}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#0ea5a1);box-shadow:0 6px 18px rgba(6,182,212,0.14)}
+.muted{color:var(--muted);font-size:13px;margin-top:10px}
+
+.topbar{display:flex;justify-content:space-between;padding:14px 20px;background:rgba(0,0,0,0.12);align-items:center;backdrop-filter: blur(6px)}
+.brand{font-weight:700;font-size:18px;color:var(--accent)}
+.grid-2{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:20px}
+.camera-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px}
+.video-wrap{position:relative;border-radius:10px;overflow:hidden;height:460px;background:#000}
+video{width:100%;height:100%;object-fit:cover;display:block}
+canvas{position:absolute;left:0;top:0;pointer-events:none}
+.actions{display:flex;gap:8px;margin-top:10px;align-items:center}
+.sidebar{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;min-height:520px}
+.captures-list{display:flex;flex-direction:column;gap:10px;overflow:auto;height:420px}
+.capture-item{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px}
+.capture-item img{width:82px;height:60px;object-fit:cover;border-radius:6px}
+.status{color:var(--muted);font-size:13px}
+.footer{padding:10px 20px;text-align:right;border-top:1px solid rgba(255,255,255,0.02)}
+
+/* Animations for overlay when vehicle detected */
+.blink {
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0%{box-shadow:0 0 0 0 rgba(6,182,212,0.6)}
+  70%{box-shadow:0 0 0 12px rgba(6,182,212,0)}
+  100%{box-shadow:0 0 0 0 rgba(6,182,212,0)}
+}

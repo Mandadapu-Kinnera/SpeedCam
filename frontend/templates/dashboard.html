@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - SpeedCam</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script defer src="/static/js/main.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SpeedEye</div>
+    <div class="controls">
+      <label>Scale (m/pixel): <input id="metersPerPixel" value="0.05" style="width:80px"></label>
+      <button id="logoutBtn" class="btn">Logout <i class="fa fa-sign-out-alt"></i></button>
+    </div>
+  </header>
+
+  <main class="grid-2">
+    <section class="camera-card">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div class="actions">
+        <button id="startBtn" class="btn primary">Start Camera <i class="fa fa-camera"></i></button>
+        <button id="captureNow" class="btn">Capture Now <i class="fa fa-circle-notch"></i></button>
+        <div class="status" id="statusLine">Status: idle</div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h3>Recent captures</h3>
+      <div id="capturesList" class="captures-list"></div>
+    </aside>
+  </main>
+
+  <footer class="footer muted">
+    Logged in as <strong>{{ username }}</strong>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up - SpeedCam</title>
+
+  <link rel="stylesheet" href="/static/css/styles.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script defer src="/static/js/main.js"></script>
+</head>
+<body class="centered">
+  <div class="card auth-card" role="main" aria-labelledby="signupTitle">
+    <h1 id="signupTitle">Create account</h1>
+
+    <div class="input-group" style="margin-top:12px;">
+      <label style="display:none" for="su_username">Username</label>
+      <input id="su_username" name="username" placeholder="Username" autocomplete="username" />
+
+      <label style="display:none" for="su_password">Password</label>
+      <input id="su_password" name="password" type="password" placeholder="Password (min 6)" autocomplete="new-password" />
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:14px;align-items:center;">
+      <button id="signupBtn" class="btn primary" aria-label="Sign up">Sign up <i class="fa fa-user-plus" aria-hidden="true"></i></button>
+      <a href="/login" class="muted" style="align-self:center;text-decoration:none;color:var(--muted)">Already have an account? Log in</a>
+    </div>
+
+    <div id="signupMsg" class="muted" role="status" aria-live="polite" style="margin-top:12px"></div>
+
+    <footer style="margin-top:14px" class="muted">
+      <small>By creating an account you agree to demo terms.</small>
+    </footer>
+  </div>
+</body>
+</html>
