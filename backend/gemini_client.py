@@ -4,7 +4,7 @@ import os
 import requests
 import json
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyAbUKgJFbQHKM1O_4x7jm_kWy-b_a3wrNw")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "your_gemini_api_key_here")
 # Replace with the appropriate endpoint from the Gemini docs or Vertex quickstart.
 GEMINI_URL = "https://api.ai.google/v1/models/gemini-1.5-pro/vision:analyze"  # example endpoint; adapt if needed
 
